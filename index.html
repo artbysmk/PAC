@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC | Preguntas Que Abren Caminos</title>
+    
+    <!-- Fuentes e Iconos -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --azul-principal: #123f6f;
+            --verde-obras: #3ba635;
+            --amarillo-detalle: #f9b233;
+            --blanco: #ffffff;
+            --gris-fondo: #f8f9fa;
+            --gris-texto: #555555;
+            --gris-borde: #e0e0e0;
+        }
+
+        /* --- RESET Y ESTILOS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gris-texto);
+            background-color: var(--gris-fondo);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            max-height: 60px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--azul-principal);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--amarillo-detalle);
+        }
+
+        .btn-admin {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            border: 2px solid var(--azul-principal);
+        }
+
+        .btn-admin:hover {
+            background-color: transparent;
+            color: var(--azul-principal);
+        }
+
+        /* --- SECCIÓN 1: INTRODUCCIÓN (AZUL) --- */
+        .hero {
+            background-color: var(--azul-principal);
+            padding: 80px 0;
+            color: var(--blanco);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--blanco);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #d1e0f0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 4px solid var(--amarillo-detalle);
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+        }
+
+        /* --- SECCIÓN 2: PRODUCTO (BLANCO) --- */
+        .product {
+            padding: 80px 0;
+            background-color: var(--blanco);
+        }
+
+        .product-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .product-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 450px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+        }
+
+        .product-text {
+            flex: 1;
+        }
+
+        .product-text h2 {
+            color: var(--azul-principal);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .product-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background-color: var(--amarillo-detalle);
+            color: var(--azul-principal);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(249, 178, 51, 0.4);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(249, 178, 51, 0.6);
+        }
+
+        /* --- SECCIÓN 3: NOTICIAS (CARRUSEL) --- */
+        .news {
+            padding: 80px 0;
+            background-color: var(--gris-fondo);
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--azul-principal);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .carousel-track {
+            display: flex;
+            list-style: none;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            background: var(--blanco);
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .slide-content h3 {
+            color: var(--azul-principal);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .link-blog {
+            color: var(--azul-principal);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid var(--amarillo-detalle);
+            padding-bottom: 2px;
+            transition: color 0.3s;
+        }
+
+        .link-blog:hover {
+            color: var(--amarillo-detalle);
+        }
+
+        .carousel-btn {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: absolute;
+            z-index: 10;
+            transition: background 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--amarillo-detalle);
+            color: var(--azul-principal);
+        }
+
+        .prev { left: -25px; }
+        .next { right: -25px; }
+
+        /* --- SECCIÓN 4: OBRAS (VERDE) --- */
+        .works {
+            padding: 80px 0;
+            background-color: var(--verde-obras);
+            color: var(--blanco);
+        }
+
+        .works .section-title {
+            color: var(--blanco);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #e8f5e9;
+            font-size: 1.1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .work-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: var(--gris-texto);
+            border-bottom: 5px solid var(--amarillo-detalle); /* Detalle amarillo */
+        }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .work-info {
+            padding: 20px;
+        }
+
+        .work-info h4 {
+            color: var(--verde-obras);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .work-info p {
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--azul-principal);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px 0;
+            border-top: 5px solid var(--amarillo-detalle);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .product-content {
+                flex-direction: column;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .video-container iframe { height: 300px; }
+            .prev { left: 10px; }
+            .next { right: 10px; }
+            nav ul { display: none; } /* Ocultar menú en móviles */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- REEMPLAZA ESTE SRC CON TU LOGO REAL -->
+                <img src="images/logo-pac.png" alt="PAC Logo">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#producto">El Producto</a></li>
+                    <li><a href="#noticias">Noticias</a></li>
+                    <li><a href="#obras">Obras</a></li>
+                </ul>
+            </nav>
+            <a href="admin.html" class="btn-admin"><i class="fas fa-user-lock"></i> Admin</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: INTRODUCCIÓN (AZUL #123f6f) -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Preguntas Que Abren Caminos</h1>
+            <p>Una experiencia que nos invita a avanzar. Transforma tus preguntas en posibilidades reales con nuestro método de 7 pasos.</p>
+            <div class="video-container">
+                <!-- REEMPLAZA "TU_ID_DE_VIDEO" CON EL ID REAL DE YOUTUBE -->
+                <iframe src="https://www.youtube.com/embed/TU_ID_DE_VIDEO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: PRODUCTO Y DESCARGA (BLANCO) -->
+    <section id="producto" class="product">
+        <div class="container product-content">
+            <div class="product-image">
+                <!-- REEMPLAZA CON TU IMAGEN PNG (Mapa gráfico y cuadrante) -->
+                <img src="images/pac.png" alt="Herramientas PAC">
+            </div>
+            <div class="product-text">
+                <h2>Conoce el método PAC</h2>
+                <p>Nuestro recorrido está diseñado para estructurar tu pensamiento y orientar tus decisiones: <strong>Preguntamos, Comprendemos, Ampliamos, Discernimos, Decidimos, Actuamos y Aprendemos.</strong></p>
+                <p>Descarga nuestro cuadernillo informativo y comienza a utilizar el Mapa Gráfico del Perfil Personal y el Cuadrante de Transformación.</p>
+                <!-- REEMPLAZA "documento-pac.pdf" CON TU PDF REAL -->
+                <a href="documento-pac.pdf" download class="btn-download"><i class="fas fa-file-pdf"></i> Descargar PDF Gratis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: NOTICIAS (CARRUSEL) -->
+    <section id="noticias" class="news">
+        <div class="container">
+            <h2 class="section-title">Últimas Noticias</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <!-- Noticia 1 -->
+                        <li class="carousel-slide">
+                            <img src="https://via.placeholder.com/900x350/123f6f/ffffff?text=Noticia+1" alt="Noticia 1">
+                            <div class="slide-content">
+                                <h3>Lanzamiento de la nueva plataforma</h3>
+                                <a href="blog.html" class="link-blog">Leer artículo completo <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </li>
+                        <!-- Noticia 2 -->
+                        <li class="carousel-slide">
+                            <img src="https://via.placeholder.com/900x350/f9b233/ffffff?text=Noticia+2" alt="Noticia 2">
+                            <div class="slide-content">
+                                <h3>Taller virtual: Preguntas que abren caminos</h3>
+                                <a href="blog.html" class="link-blog">Leer artículo completo <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </li>
+                        <!-- Noticia 3 -->
+                        <li class="carousel-slide">
+                            <img src="https://via.placeholder.com/900x350/3ba635/ffffff?text=Noticia+3" alt="Noticia 3">
+                            <div class="slide-content">
+                                <h3>Casos de éxito de nuestros usuarios</h3>
+                                <a href="blog.html" class="link-blog">Leer artículo completo <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: OBRAS (VERDE #3ba635) -->
+    <section id="obras" class="works">
+        <div class="container">
+            <h2 class="section-title">Nuestras 14 Obras</h2>
+            <p class="section-subtitle">Explora los proyectos y aplicaciones del método PAC a través de diferentes contextos.</p>
+            
+            <div class="grid-container">
+                <!-- Bucle visual para generar las 14 obras -->
+                <!-- Obra 1 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+1" alt="Obra 1">
+                    <div class="work-info">
+                        <h4>Proyecto Educativo A</h4>
+                        <p>Implementación del cuadrante en escuelas rurales.</p>
+                    </div>
+                </div>
+                <!-- Obra 2 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+2" alt="Obra 2">
+                    <div class="work-info">
+                        <h4>Consultoría Empresarial B</h4>
+                        <p>Toma de decisiones estratégicas para startups.</p>
+                    </div>
+                </div>
+                <!-- Obra 3 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+3" alt="Obra 3">
+                    <div class="work-info">
+                        <h4>Desarrollo Personal C</h4>
+                        <p>Talleres de autoconocimiento y discernimiento.</p>
+                    </div>
+                </div>
+                <!-- Obra 4 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+4" alt="Obra 4">
+                    <div class="work-info">
+                        <h4>Liderazgo Comunitario D</h4>
+                        <p>Resolución de conflictos basada en preguntas.</p>
+                    </div>
+                </div>
+                <!-- Obra 5 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+5" alt="Obra 5">
+                    <div class="work-info">
+                        <h4>Innovación Social E</h4>
+                        <p>Diseño de proyectos con impacto social.</p>
+                    </div>
+                </div>
+                <!-- Obra 6 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+6" alt="Obra 6">
+                    <div class="work-info">
+                        <h4>Coaching Ejecutivo F</h4>
+                        <p>Acompañamiento en transiciones de carrera.</p>
+                    </div>
+                </div>
+                <!-- Obra 7 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+7" alt="Obra 7">
+                    <div class="work-info">
+                        <h4>Mentoría Juvenil G</h4>
+                        <p>Orientación vocacional para jóvenes.</p>
+                    </div>
+                </div>
+                <!-- Obra 8 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+8" alt="Obra 8">
+                    <div class="work-info">
+                        <h4>Consultoría de RRHH H</h4>
+                        <p>Mejora de clima laboral y comunicación.</p>
+                    </div>
+                </div>
+                <!-- Obra 9 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+9" alt="Obra 9">
+                    <div class="work-info">
+                        <h4>Estrategia de Ventas I</h4>
+                        <p>Identificación de necesidades del cliente.</p>
+                    </div>
+                </div>
+                <!-- Obra 10 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+10" alt="Obra 10">
+                    <div class="work-info">
+                        <h4>Gestión de Proyectos J</h4>
+                        <p>Planificación ágil y toma de decisiones.</p>
+                    </div>
+                </div>
+                <!-- Obra 11 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+11" alt="Obra 11">
+                    <div class="work-info">
+                        <h4>Investigación de Mercado K</h4>
+                        <p>Análisis de datos y comprensión del entorno.</p>
+                    </div>
+                </div>
+                <!-- Obra 12 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+12" alt="Obra 12">
+                    <div class="work-info">
+                        <h4>Desarrollo de Producto L</h4>
+                        <p>Iteración basada en preguntas clave.</p>
+                    </div>
+                </div>
+                <!-- Obra 13 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+13" alt="Obra 13">
+                    <div class="work-info">
+                        <h4>Mediación Familiar M</h4>
+                        <p>Diálogo constructivo y acuerdos.</p>
+                    </div>
+                </div>
+                <!-- Obra 14 -->
+                <div class="work-card">
+                    <img src="https://via.placeholder.com/300x200/eeeeee/333333?text=Obra+14" alt="Obra 14">
+                    <div class="work-info">
+                        <h4>Planificación Estratégica N</h4>
+                        <p>Visión a largo plazo y acción inmediata.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PAC - Preguntas Que Abren Caminos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA EL CARRUSEL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.querySelector('.carousel-track');
+            const slides = Array.from(track.children);
+            const nextButton = document.getElementById('nextBtn');
+            const prevButton = document.getElementById('prevBtn');
+            
+            let currentIndex = 0;
+
+            const updateCarousel = () => {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            };
+
+            nextButton.addEventListener('click', () => {
+                if (currentIndex < slides.length - 1) {
+                    currentIndex++;
+                } else {
+                    currentIndex = 0; // Vuelve al inicio
+                }
+                updateCarousel();
+            });
+
+            prevButton.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                } else {
+                    currentIndex = slides.length - 1; // Va al final
+                }
+                updateCarousel();
+            });
+        });
+    </script>
+</body>
+</html>
